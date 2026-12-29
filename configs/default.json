@@ -1,0 +1,9 @@
+{
+  "host": "127.0.0.1",
+  "port": 8741,
+  "theme": "dark",
+  "language": "en",
+  "ui_scale": 1.0,
+  "confirm_large_downloads": true,
+  "large_download_threshold_gb": 4.0
+}

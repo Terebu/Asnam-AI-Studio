@@ -1,0 +1,91 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node
+node_modules/
+frontend/dist/
+frontend/.vite/
+*.tsbuildinfo
+
+# Rust / Tauri
+apps/desktop/src-tauri/target/
+apps/desktop/src-tauri/gen/
+**/*.rs.bk
+
+# Local runtime data
+data/
+logs/
+models/
+downloads/
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# Model weights and generated media
+*.gguf
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.bin
+*.onnx
+outputs/
+generated/
+
+# Secrets and local config
+.env
+.env.*
+!.env.example
+*.pem
+credentials.json
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.swp
+
+# Toolchains kept outside the repo by default
+.toolchain/
+
+# Test artifacts
+playwright-report/
+test-results/
+coverage/
+
+# Source packages with names matching runtime directories
+!backend/asnam/models/
+!backend/asnam/models/*.py
+!backend/asnam/downloads/
+!backend/asnam/downloads/*.py
+# Local test folders, never published
+/tmp-*/
+/amcc_projects_qa_*/
+
+# Release exports and private user data
+/artifacts/
+/tmp*/
+*.db-*
+*.sqlite-*
+*.zip
+*.exe
+*.log
+*.wav
+*.mp3
+*.ogg
+*.mp4
+*.webm
+.env*
+!/.env.example

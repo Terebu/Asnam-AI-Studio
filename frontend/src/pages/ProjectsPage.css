@@ -1,0 +1,27 @@
+/* Scope all styling to the project workspace. */
+.project-page { max-width: 1280px; margin-inline: auto; width: 100%; }
+.project-title, .project-detail-head { display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap; }
+.project-columns { display:grid; grid-template-columns:minmax(210px, 300px) minmax(0, 1fr); gap:1rem; align-items:start; }
+.project-sidebar, .project-detail { min-width:0; }
+.project-sidebar { display:grid; gap:1rem; }
+.project-sidebar h2, .project-detail h2 { margin:0; overflow-wrap:anywhere; }
+.project-form { display:grid; gap:.55rem; margin-bottom:.75rem; }
+.project-form label, .project-transfer label { color:var(--muted); font-size:.85rem; }
+.project-form input, .project-inline input, .project-inline select { min-width:0; width:100%; }
+.project-list { display:grid; gap:.35rem; }
+.project-link { display:flex; align-items:center; text-align:left; gap:.8rem; color:var(--text); background:transparent; border:1px solid transparent; padding:.7rem; border-radius:8px; width:100%; overflow-wrap:anywhere; }
+.project-link:hover, .project-link.selected { border-color:var(--accent); background:color-mix(in srgb,var(--accent) 12%,transparent); }
+.project-folder-icon { color:var(--accent); font-size:1.35rem; flex-shrink:0; }
+.project-link small, .project-chat-open small { display:block; font-size:.78rem; color:var(--muted); font-weight:normal; }
+.project-detail { display:grid; gap:1.1rem; min-height:300px; }
+.project-detail-head h2 { font-size:1.35rem; }
+.project-inline { display:flex; gap:.5rem; align-items:center; flex-wrap:wrap; }
+.project-inline input, .project-inline select { flex:1 1 12rem; }
+.project-transfer { display:grid; gap:.45rem; border-block:1px solid var(--line); padding-block:1rem; }
+.project-conversations { display:grid; gap:.55rem; padding:0; margin:0; list-style:none; }
+.project-conversation { display:flex; align-items:center; gap:.6rem; padding:.6rem; border:1px solid var(--line); border-radius:10px; }
+.project-chat-open { color:var(--text); text-align:left; background:transparent; border:none; flex:1; min-width:0; overflow-wrap:anywhere; padding:.55rem; }
+.project-chat-open:hover { color:var(--accent); background:transparent; }
+.project-empty { padding-block:1rem; }
+.project-delete-confirm { display:grid; gap:.5rem; }
+@media (max-width: 800px) { .project-columns { grid-template-columns:minmax(0, 1fr); } .project-conversation { flex-wrap:wrap; } }

@@ -1,0 +1,25 @@
+/* The first-run walkthrough uses the same local-only black/gold palette. */
+.intro-wizard { min-height:100vh; height:100vh; overflow:auto; padding:24px; align-items:start; }
+.tour-card { width:min(940px,100%); margin:auto; gap:1.1rem; }
+.tour-header { display:grid; grid-template-columns:1fr auto; align-items:center; gap:.7rem 1rem; }
+.tour-header h1,.tour-header p { grid-column:1/-1; margin:0; }
+.tour-brand { display:flex; align-items:center; gap:.7rem; letter-spacing:.1em; color:var(--accent); }
+.tour-language { display:flex; gap:.5rem; align-items:center; color:var(--muted); font-size:.82rem; }
+.tour-steps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.5rem; padding:0; margin:0; list-style:none; }
+.tour-steps li { display:flex; gap:.5rem; align-items:center; color:var(--muted); padding:.55rem .7rem; border:1px solid var(--line); border-radius:10px; font-size:.87rem; }
+.tour-steps li span { display:grid; place-items:center; border-radius:50%; width:1.5rem; height:1.5rem; border:1px solid var(--line); flex:none; }
+.tour-steps li.current { border-color:var(--accent); color:var(--text); }
+.tour-steps li.current span { background:var(--accent); color:var(--accent-text); border-color:var(--accent); }
+.tour-steps li.done span { color:var(--ok); }
+.tour-body { display:grid; gap:.8rem; }
+.tour-body .card { padding:1rem; }
+.tour-models { display:grid; gap:.5rem; }
+.tour-models input { width:100%; min-width:0; }
+.tour-body h2 { margin:0 0 .45rem; }
+.tour-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.8rem; }
+.tour-feature { display:grid; grid-template-columns:2rem minmax(0,1fr); align-items:start; gap:.8rem; }
+.tour-feature p { font-size:.88rem; line-height:1.5; }
+.tour-icon { display:grid; place-items:center; width:2rem; height:2rem; color:var(--accent); background:color-mix(in srgb,var(--accent) 12%,transparent); border-radius:9px; font-size:1.25rem; }
+.tour-note { margin:0; color:var(--muted); font-size:.85rem; }
+.tour-actions { display:flex; align-items:center; justify-content:space-between; gap:.7rem; flex-wrap:wrap; }
+@media (max-width:640px) { .intro-wizard{padding:14px}.tour-grid{grid-template-columns:1fr}.tour-steps li{font-size:.75rem;padding:.4rem;gap:.3rem}.tour-language span{display:none}.tour-header h1{font-size:1.4rem} }
