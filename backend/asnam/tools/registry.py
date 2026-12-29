@@ -17,6 +17,13 @@ from asnam.verification.engine import VerificationError, normalize_criterion, ve
 
 TOOL_SPECS: list[dict[str, Any]] = [
     {
+        "name": "system_disk_usage",
+        "permission": None,
+        "activity": "Checking local disk capacity",
+        "description": "Read real disk free/used/total capacity on the user's local computer, without commands. Use this when asked how much disk space is free. No file contents or network disks.",
+        "parameters": {"type": "object", "properties": {"drive": {"type": "string", "description": "Single drive letter such as C or D, or * for all local fixed disks"}}},
+    },
+    {
         "name": "web_search",
         "permission": "internet",
         "activity": "Searching the internet",
@@ -388,6 +395,10 @@ def execute_registered_tool(
     permission = tool_permission(name)
     scope = scoped_workspace(root) if permission in {"filesystem", "terminal"} else nullcontext()
     with scope:
+        if name == "system_disk_usage":
+            from asnam.chat.local_status import disk_usage
+            result = disk_usage(str(args.get("drive") or "*"))
+            return {"tool": name, "ok": bool(result["disks"]), "result": result}
         if name == "media_analyze":
             from asnam.media.engine import analyze_media, analyze_upload
             if bool(args.get("path"))==bool(args.get("upload_id")):

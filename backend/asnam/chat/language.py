@@ -19,6 +19,7 @@ LANGUAGE_NAMES = {
 
 TOOL_INSTRUCTIONS = (
     "Use the provided tools when the request needs current information, files, commands, images, or verification. "
+    "For disk free/used capacity use system_disk_usage instead of suggesting CMD or terminal commands. "
     "For Ren'Py and mobile compatibility use amcc_scan; its static and simulated findings are not device certification. "
     "Do not invent URLs or results. If a tool is blocked by a permission setting, name that permission. "
     "Do not claim a capability is technically unavailable when it is only denied by permissions. "

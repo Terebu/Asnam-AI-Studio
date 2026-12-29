@@ -241,6 +241,29 @@ async def run_chat_job(task_id: int) -> None:
         )
 
     try:
+        # Simple read-only local facts have a reliable OS-backed path. Do not
+        # require the LLM to guess a tool or load several GB of weights first.
+        from asnam.chat.local_status import disk_request, format_disk_usage
+        disk = disk_request(str(payload.get("message") or ""), payload.get("history")) if payload.get("tools_enabled", True) and not payload.get("continuation") else None
+        if disk is not None and not task_manager.cancelled(task_id):
+            lang = detect_language(str(payload.get("message") or ""))
+            def publish_disk(event: dict[str, Any]) -> None:
+                task_manager.publish(task_id, dict(event, task_id=task_id, conversation_id=conversation_id))
+            result = await execute_chat_tool(
+                task_id=task_id, call={"name": "system_disk_usage", "arguments": {"drive": disk}},
+                language=lang, publish=publish_disk, update=lambda **fields: task_manager.update(task_id, **fields),
+                cancelled=lambda: task_manager.cancelled(task_id), user_text=str(payload.get("message") or ""),
+                project_changes_allowed=False,
+            )
+            if result.get("cancelled") or task_manager.cancelled(task_id):
+                task_manager.finish(task_id, "cancelled", "Local inspection cancelled.")
+                return
+            collected = format_disk_usage(result.get("result") or {"disks": [], "unavailable": []}, lang)
+            persist(force=True)
+            task_manager.update(task_id, partial_text=collected, metrics_json=metrics(), progress=100)
+            task_manager.finish(task_id, "completed", "Local disk inspection completed.")
+            task_manager.publish(task_id, {"type": "done", "done": True, "text": collected, "conversation_id": conversation_id, "task_id": task_id, "metrics": metrics(), "status": "completed"})
+            return
         task_manager.update(
             task_id,
             status="queued",
