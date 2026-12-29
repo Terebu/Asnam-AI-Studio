@@ -301,9 +301,37 @@ class Lab:
                         for entry in state["profiles"].values() if entry["active"] is not None]
             return copy.deepcopy({"suites": state["suites"], "runs": list(reversed(state["runs"])),
                                   "profiles": profiles, "profile_events": list(reversed(state["profile_events"])),
+                                  "capability_proposals": list(reversed(state.get("capability_proposals", []))),
                                   "limits": {"max_cases": MAX_CASES, "max_tokens_per_case": MAX_TOKENS,
                                              "max_prompt_chars": MAX_PROMPT, "max_run_seconds": RUN_TIMEOUT, "max_attempts": MAX_ATTEMPTS},
                                   "note": "Case scores do not prove general improvement. No weight updates or tool execution."})
+
+    def record_capability_proposal(self, backend: str, model_id: str, proposal: dict[str, Any], research: dict[str, Any], *, approved: bool) -> dict[str, Any]:
+        approval(approved)
+        _validate_model(backend, model_id)
+        from asnam.chat.capability import proposal_arguments
+        fields = proposal_arguments(proposal)
+        with self.lock:
+            state = self._read()
+            rows = state.setdefault("capability_proposals", [])
+            if not isinstance(rows, list) or len(rows) >= 40:
+                raise RuntimeError("Capability proposal storage is full or invalid; review existing proposals.")
+            row = {"id": uuid.uuid4().hex, "backend": backend, "model_id": model_id,
+                   **fields, "research": copy.deepcopy(research), "created_at": now(),
+                   "status": "review_required", "note": "Research and hypothesis only. No tool or model was changed. Evaluate on fixed independently reviewed cases before applying any prompt changes."}
+            rows.append(row)
+            self._write(state)
+            return copy.deepcopy(row)
+
+    def link_capability_run(self, proposal_id: str, run_id: str, *, approved: bool) -> dict[str, Any]:
+        approval(approved)
+        with self.lock:
+            state=self._read()
+            row=self._find(state.get("capability_proposals",[]),proposal_id,"Capability proposal")
+            self._find(state["runs"],run_id,"Run")
+            row.update(status="experiment_started",run_id=run_id)
+            self._write(state)
+            return copy.deepcopy(row)
 
     def add_suite(self, name: str, baseline_prompt: str, cases: list[dict[str, Any]], *, approved: bool) -> dict[str, Any]:
         approval(approved)

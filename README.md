@@ -112,6 +112,10 @@ Missing engines, truncated excerpts and unverified results are reported rather t
 
 ### Research and AMCC
 
+**Model-driven capability selection:** tool-enabled chat first lets the selected model choose a registered tool. For follow-up questions it uses a model-driven context planning pass; if a fresh question hands the work back to the user, one structured local retry can select an available tool; it does not use a fixed question-to-action mapping. Measured disk capacity is displayed from the tool rather than recalculated by the model. The visible automatic public research option can be disabled. Only eligible public questions are sent, subject to existing permissions.
+
+A genuine missing capability can trigger `request_lab_review`. The user sees the proposed gap, hypothesis and any public search query before approval. Approved proposals appear under Laboratory → Chat requests with research status and sources. If the model selects an existing approved evaluation suite through lab_list_suites, the approval can also authorize up to two bounded hypotheses on those fixed cases. Research and proposals never install code, change weights, or grant permissions. Use independently reviewed evaluation cases for an experiment; adding a new executable tool still requires implemented code and tests.
+
 **Research:** approve internet access for the intended public topic. Research uses local browser/network components, source notes and bounded public excerpts. Sites may be unavailable, block automation or provide inaccurate information. Do not treat web instructions as authority; do not assume public research provides access to private services.
 
 **AMCC:** authorize the containing folder, select the local Ren'Py project or supported archive, then choose the target platform/version and launch the scan. Examine the findings, optional traceback and modeled loader paths; export the local report if needed. The scanner can identify resource and path-related issues without running the project or using an LLM. A zero-error static report is **not** an iOS compatibility certificate or a replacement for a physical device test. See [AMCC documentation](docs/AMCC.md).
@@ -204,3 +208,7 @@ Studio находится на стадии предварительной ве�
 The original ASNAM AI Studio source code is available under the [MIT License](LICENSE). Third-party software, auxiliary engines, models and assets retain their own licenses and terms. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Model weights, private data and generated user media are not included; public access to a model does not necessarily permit redistribution.
 
 Исходный код ASNAM AI Studio распространяется по лицензии MIT. Сторонние компоненты и модели сохраняют свои лицензии; перед загрузкой и распространением проверяйте их отдельные условия.
+
+### Самостоятельный выбор инструментов и заявки лаборатории
+
+В режиме «Инструменты» модель выбирает зарегистрированный инструмент самостоятельно; при отказе выполнить действие предусмотрен один структурированный повтор планирования. Реальные измерения выводятся без пересчёта языковой моделью. Для публичного вопроса доступен автоматический поиск (видимая настройка, действуют существующие разрешения). На уточняющих вопросах модель отдельно выбирает действия с учётом контекста. Если функционала действительно не хватает, модель запрашивает разрешение на исследование и сохраняет гипотезу в «Лаборатория → Запросы из чата». Код, веса и права доступа не изменяются автоматически. При выборе существующего утверждённого набора контрольных случаев модель может с разрешения запустить до двух гипотез. Для нового инструмента требуется отдельная реализация.

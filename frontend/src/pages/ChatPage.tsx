@@ -51,7 +51,7 @@ export function ChatPage() {
   const [conversations, setConversations] = useState<ConversationSummary[]>([])
   const [modelId, setModelId] = useState('')
   const [backend, setBackend] = useState<'llama.cpp' | 'ollama' | 'lmstudio'>('llama.cpp')
-  const [autoResearch, setAutoResearch] = useState(false)
+  const [autoResearch, setAutoResearch] = useState(true)
   const [labProfile, setLabProfile] = useState<LabProfile|null>(null)
   const [useLabProfile, setUseLabProfile] = useState(false)
   const [systemPrompt, setSystemPrompt] = useState<string>(t.chat.defaultSystem)
@@ -115,7 +115,6 @@ export function ChatPage() {
   useEffect(()=>{
     let live=true
     setUseLabProfile(false)
-    setAutoResearch(false)
     setLabProfile(null)
     if(backendOnline&&modelId)void labApi.profile(backend,modelId).then(r=>{if(live)setLabProfile(r.profile)}).catch(()=>undefined)
     return()=>{live=false}

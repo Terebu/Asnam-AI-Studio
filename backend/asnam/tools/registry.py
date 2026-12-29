@@ -16,6 +16,16 @@ from asnam.research.engine import list_notes
 from asnam.verification.engine import VerificationError, normalize_criterion, verify_all
 
 TOOL_SPECS: list[dict[str, Any]] = [
+    {"name":"lab_list_suites","permission":None,"activity":"Checking approved laboratory test suites",
+     "description":"List existing independently approved lab evaluation suites by title and ID, without test inputs or hidden answers. If one matches the capability gap, include its ID when requesting lab review.",
+     "parameters":{"type":"object","properties":{}}},
+    {
+        "name": "request_lab_review",
+        "permission": None,
+        "activity": "Requesting a lab experiment",
+        "description": "Propose a missing software capability for the user to review in Laboratory. Use only if no existing tool can accomplish the task, not for missing facts, denied permissions or instructions to evade policy. User approval required. No code or weights are modified.",
+        "parameters": {"type":"object","properties":{"gap":{"type":"string","description":"Specific missing capability, at most 400 characters"},"hypothesis":{"type":"string","description":"Proposed safe improvement and how to verify it, at most 600 characters"},"research_topic":{"type":"string","description":"Optional generic public documentation topic, no files, personal data or paths, at most 180 characters"},"suite_id":{"type":"string","description":"Optional suitable approved evaluation suite ID obtained from lab_list_suites; omit if none"}},"required":["gap","hypothesis"]},
+    },
     {
         "name": "system_disk_usage",
         "permission": None,
@@ -395,10 +405,20 @@ def execute_registered_tool(
     permission = tool_permission(name)
     scope = scoped_workspace(root) if permission in {"filesystem", "terminal"} else nullcontext()
     with scope:
+        if name == "lab_list_suites":
+            from asnam.lab.service import lab
+            suites=lab.list().get("suites",[])
+            return {"tool":name,"ok":True,"result":{"suites":[{"id":s["id"],"name":s["name"],"case_count":len(s["cases"])} for s in suites[:15]],"note":"Select only a relevant suite. Test inputs and held-out answers are not exposed."}}
+        if name == "request_lab_review":
+            raise ToolError("Laboratory review must be requested through a user-visible chat approval.")
         if name == "system_disk_usage":
-            from asnam.chat.local_status import disk_usage
+            from asnam.chat.local_status import disk_usage, format_disk_usage
+            from asnam.chat.language import detect_language
             result = disk_usage(str(args.get("drive") or "*"))
-            return {"tool": name, "ok": bool(result["disks"]), "result": result}
+            # Authoritative display is produced solely by this trusted local tool.
+            # The model still decides whether to call it and what arguments to use.
+            return {"tool": name, "ok": bool(result["disks"]), "result": result,
+                    "verified_answer": format_disk_usage(result, detect_language(user_text))}
         if name == "media_analyze":
             from asnam.media.engine import analyze_media, analyze_upload
             if bool(args.get("path"))==bool(args.get("upload_id")):

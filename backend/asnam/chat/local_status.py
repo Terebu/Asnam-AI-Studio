@@ -6,43 +6,6 @@ import re
 import shutil
 from typing import Any
 
-_DRIVE = re.compile(r"(?:диск(?:е|а|у|ом)?|drive|disk)\b\s*[:«\"' ]*([a-zа-я])\b|\b([a-zа-я]):(?:[\\/]|\b|$)", re.I)
-_CAPACITY = re.compile(r"(?:сколько|свободн|занят|ёмкост|емкост|размер|объ[её]м|мест[ао]|free|available|capacity|space|usage|used)", re.I)
-_DISK = re.compile(r"(?:диск|накопител|drive|disk|storage)", re.I)
-_OTHER = re.compile(r"(?:удал|очист|перенес|перемест|установ|скача|напиши|скрипт|команд|почему|как освободить|delete|remove|install|download|script|command|why|how to free|translate|переведи)", re.I)
-_FOLLOWUP = re.compile(r"(?:самостоятельно|сам[аи]?|посмотр|проверь|проверить|узнай|можешь|можно|включить эту функцию|check|look|yourself|can you)", re.I)
-
-
-def _letter(content: str) -> str | None:
-    match = _DRIVE.search(content)
-    if not match:
-        # Common standalone drive letter followed by a colon and whitespace.
-        match = re.search(r"\b([a-zа-я]):(?=\s|$)", content, re.I)
-    if not match:
-        return None
-    letter = next((g for g in match.groups() if g), "").upper()
-    return {"С": "C", "Д": "D", "Е": "E", "А": "A", "В": "B"}.get(letter, letter)
-
-
-def disk_request(message: str, history: list[dict[str, Any]] | None = None) -> str | None:
-    """Return a requested drive letter, or '*' for all local disks. None is not a status request."""
-    message = message.strip()
-    if not message or len(message) > 250 or "\n" in message or _OTHER.search(message):
-        return None
-    if _CAPACITY.search(message) and (_DISK.search(message) or _letter(message)):
-        return _letter(message) or "*"
-    if len(message) <= 100 and _FOLLOWUP.search(message) and re.search(r"\b(?:это|самостоятельно|сам|сама|it|yourself)\b|(?:включить эту функцию|^проверь[.!? ]*$|^посмотри[.!? ]*$|^check[.!? ]*$)", message, re.I):
-        for entry in reversed((history or [])[-8:]):
-            if entry.get("role") != "user":
-                continue
-            prior = str(entry.get("content") or "").strip()
-            if _CAPACITY.search(prior) and (_DISK.search(prior) or _letter(prior)) and not _OTHER.search(prior):
-                return _letter(prior) or "*"
-            if not _FOLLOWUP.search(prior):
-                break
-    return None
-
-
 def disk_usage(drive: str = "*") -> dict[str, Any]:
     drive = str(drive or "*").upper().strip().rstrip(":/\\")
     if drive != "*" and not re.fullmatch(r"[A-Z]", drive):

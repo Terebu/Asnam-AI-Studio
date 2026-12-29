@@ -11,7 +11,8 @@ export type LabRun = { max_attempts?:number; attempts?:LabAttempt[]; selected_at
 export type LabProfile = {backend:string;model_id:string;prompt:string;run_id:string;suite_id:string;applied_at:string;previous_count:number}
 export type LabScheduleUnit = 'minutes'|'hours'|'days'|'months'
 export type LabSchedule = {enabled:boolean;suite_id:string|null;backend:string;model_id:string|null;max_attempts:number;interval:number;unit:LabScheduleUnit;next_due:string|null;last_status:string|null;last_run_id:string|null;last_checked_at:string|null;note:string|null}
-export type LabData = {suites:LabSuite[];runs:LabRun[];profiles:LabProfile[]}
+export type CapabilityProposal = {id:string;backend:string;model_id:string;gap:string;hypothesis:string;research_topic:string;created_at:string;status:string;note:string;research:{status:string;sources?:{title:string;url:string;text?:string}[]}}
+export type LabData = {suites:LabSuite[];runs:LabRun[];profiles:LabProfile[];capability_proposals?:CapabilityProposal[]}
 async function request<T>(path:string, data?:unknown):Promise<T>{
   const response=await fetch(apiBase()+'/api/lab'+path,data===undefined?undefined:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
   if(!response.ok){const e=await response.json().catch(()=>({detail:response.statusText}));throw new Error(typeof e.detail==='string'?e.detail:JSON.stringify(e.detail||response.statusText))}

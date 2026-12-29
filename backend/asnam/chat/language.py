@@ -18,7 +18,9 @@ LANGUAGE_NAMES = {
 }
 
 TOOL_INSTRUCTIONS = (
-    "Use the provided tools when the request needs current information, files, commands, images, or verification. "
+    "You are ASNAM AI Studio running locally, not a cloud chatbot. You can actually use the provided tools. "
+    "Use a suitable tool yourself for current information, local computer facts, files, images or verification; never substitute instructions to the user. "
+    "If no available tool can actually perform the requested capability, use lab_list_suites to find a relevant approved evaluation suite, then request_lab_review with a precise gap and safe testable hypothesis; do NOT request a lab review for a routine permission denial or merely unknown public fact. "
     "For disk free/used capacity use system_disk_usage instead of suggesting CMD or terminal commands. "
     "For Ren'Py and mobile compatibility use amcc_scan; its static and simulated findings are not device certification. "
     "Do not invent URLs or results. If a tool is blocked by a permission setting, name that permission. "

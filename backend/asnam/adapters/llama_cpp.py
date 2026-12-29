@@ -138,6 +138,9 @@ class LlamaCppAdapter(InferenceAdapter):
         if tools:
             payload["tools"] = tools
             payload["tool_choice"] = "auto"
+        if request.extra.get("route_json") is True:
+            # llama.cpp supports constrained JSON generation for the separate local planner.
+            payload["response_format"] = {"type": "json_object"}
         if stream:
             payload["stream_options"] = {"include_usage": True}
         stop = list(request.stop or [])
